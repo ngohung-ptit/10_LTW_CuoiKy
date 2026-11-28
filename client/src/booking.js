@@ -166,7 +166,7 @@ export const BookingSummary = ({
                 id="coupon-input"
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
-                placeholder="UDU10 hoặc VIP20"
+                placeholder=""
               />
               <button
                 type="button"
