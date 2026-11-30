@@ -218,21 +218,35 @@ export const AdminShows = () => {
               <th>Giờ chiếu</th>
               <th>Phim</th>
               <th>Phòng</th>
+              <th>Ghế đã đặt</th>
               <th>Thường / VIP</th>
               <th>Thao tác</th>
             </tr>
           </thead>
           <tbody>
-            {filtered.map((show) => (
-              <tr key={show.id}>
-                <td>
-                  <strong>{show.time}</strong>
-                </td>
-                <td>{movies.find((m) => m.id === show.movieId)?.title}</td>
-                <td>{rooms.find((r) => r.id === show.roomId)?.name}</td>
-                <td>
-                  {money(show.price)} / {money(show.vipPrice)}
-                </td>
+            {filtered.map((show) => {
+              const room = rooms.find((r) => r.id === show.roomId) || show.room;
+              const totalSeats = room ? room.rows * room.columns : 0;
+              const soldSeats = new Set(show.sold || []).size;
+              return (
+                <tr key={show.id}>
+                  <td>
+                    <strong>{show.time}</strong>
+                  </td>
+                  <td>{movies.find((m) => m.id === show.movieId)?.title}</td>
+                  <td>{room?.name}</td>
+                  <td>
+                    {totalSeats ? (
+                      <>
+                        <strong>{soldSeats}</strong>/{totalSeats}
+                      </>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                  <td>
+                    {money(show.price)} / {money(show.vipPrice)}
+                  </td>
                 <td>
                   <div className="table-actions">
                     <button
@@ -285,7 +299,8 @@ export const AdminShows = () => {
                   </div>
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>
